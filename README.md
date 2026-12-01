@@ -2,6 +2,8 @@
 
 [打开亚马逊调研知识库首页](https://jesspinkmam.github.io/Amazon_Master/)
 
+总览仪表盘：[dashboard.html](https://jesspinkmam.github.io/Amazon_Master/dashboard.html) —— 各领域篇数、最近更新与标签分布一览。
+
 集中收录亚马逊选品、产品研究相关的 HTML 报告与交互工具。首页支持关键词搜索、三级联动筛选和标签筛选，点击报告名称即可在线阅读。
 
 > 2026-11-23 迁移说明：本库内容原在 [JessPinkmam/Qingyuanshan](https://github.com/JessPinkmam/Qingyuanshan) 的 `跨境电商/` 文件夹，整体迁移至此后，原库已删除亚马逊内容。以后新增的亚马逊报告都放在本库，不再放 Qingyuanshan。
