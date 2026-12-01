@@ -17,7 +17,7 @@
 | 耳环 | 市场与选品、成本与利润、广告与流量 |
 | 通用选品 | 选品方法、新手带教、品牌与知识产权 |
 
-现有 22 篇报告，分为 4 个领域。完整元数据见 [reports.json](reports.json)。
+现有 23 篇报告，分为 4 个领域。完整元数据见 [reports.json](reports.json)。
 
 ## 目录结构
 
@@ -47,7 +47,7 @@
 
 | 品类 | 报告数 |
 | --- | --- |
-| 喷泉 | 10 |
+| 喷泉 | 11 |
 | Light | 5 |
 | 耳环 | 3 |
 | 通用选品 | 4 |
@@ -56,7 +56,7 @@
 
 按喷泉、Light、耳环、通用选品四个领域归档。Light 收录 Figurine Lights 等造型灯报告，通用选品收录跨品类的方法和带教材料。
 
-### 喷泉（10 篇）
+### 喷泉（11 篇）
 
 #### 市场与竞品
 
@@ -64,6 +64,7 @@
 | --- | --- | --- | --- |
 | [桌面喷泉 Top 100 素材库](喷泉/市场与竞品/amazon-tabletop-fountain-media-top100.html) | 商品主图、附图、A+ 与视频。 | `喷泉` `桌面` `竞品分析` | [源码](喷泉/市场与竞品/amazon-tabletop-fountain-media-top100.html) |
 | [桌面喷泉 Top 100 · 视频库 · 2026-11-14](喷泉/市场与竞品/amazon-tabletop-fountain-videos-top100.html) | 77 款有视频商品的 157 条视频合集，按排名排列。 | `喷泉` `桌面` `视频` | [源码](喷泉/市场与竞品/amazon-tabletop-fountain-videos-top100.html) |
+| [站外喷泉选品 · 独立站 32 款](喷泉/市场与竞品/offsite-fountain-selection.html) | 7 个品牌独立站 32 款喷泉：实图、官网价、独立站与亚马逊链接，按类型、价格带、材质归类。 | `喷泉` `站外` `选品` | [源码](喷泉/市场与竞品/offsite-fountain-selection.html) |
 | [亚马逊美国户外喷泉 Top 100 · 落地款目录 · 2026-11-11](https://jesspinkmam.github.io/Amazon_Master/%E5%96%B7%E6%B3%89/%E5%B8%82%E5%9C%BA%E4%B8%8E%E7%AB%9E%E5%93%81/amazon-outdoor-fountain-top100.html) | 落地款目录、销量预估、差评与购买用户画像。 | `喷泉` `竞品分析` `差评分析` | [源码](喷泉/市场与竞品/amazon-outdoor-fountain-top100.html) |
 
 #### 款式与选型
