@@ -2,6 +2,24 @@
   "schema_version": 1,
   "reports": [
     {
+      "id": "porch-goose-market-research-20261223",
+      "title": "Porch Goose 门廊鹅类目调研 · 2026-12-23",
+      "path": "花园摆件/市场与选品/porch-goose-market-research-20261223.html",
+      "domain": "花园摆件",
+      "category": "花园摆件",
+      "topic": "市场与选品",
+      "tags": [
+        "花园摆件",
+        "porch goose",
+        "竞品分析",
+        "选品",
+        "利润测算"
+      ],
+      "summary": "23英寸门廊鹅竞品图片卡、价格带、全年换装日历、三条产品路线与利润测算；Amazon站内销量未挖到已标注，主推鹅+服装包与太阳能款。",
+      "updated_at": "2026-12-23",
+      "legacy_paths": []
+    },
+    {
       "id": "market-selection-fieldguide",
       "title": "亚马逊选品研究手册 · 从行业趋势到首批测款",
       "path": "通用选品/选品方法/market-selection-fieldguide.html",
