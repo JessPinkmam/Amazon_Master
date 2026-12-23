@@ -174,6 +174,39 @@
   .sources{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
   .sources li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
   .sources a{word-break:break-all}
+  .factory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .factory{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .factory-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .factory h3{font-size:16px;flex:1}
+  .factory .fprice{font-size:20px;font-weight:700;color:var(--orange);white-space:nowrap;text-align:right}
+  .factory .fprice small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+  .factory p{margin:6px 0 0;font-size:14px;color:#3d4a42}
+  .factory .flink{font-size:13px;margin-top:8px;display:inline-block}
+  .ask{background:#f3ecd9;border-radius:var(--radius);padding:16px 18px;margin-top:14px}
+  .ask h3{font-size:16px;margin-bottom:8px}
+  .ask ul{margin:0;padding-left:20px;font-size:14.5px}
+  .ask li{margin:4px 0}
+  .ip-verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+  .ip-verdict article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .ip-verdict h3{font-size:16px;margin:6px 0}
+  .ip-verdict p{margin:0;font-size:14px;color:#3d4a42}
+  .risk-badge{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px}
+  .rb-low{background:#e2efdd;color:var(--green)}
+  .rb-mid{background:var(--orange-soft);color:#9a4a12}
+  .rb-high{background:#f6ddd6;color:var(--red)}
+  .ip-table{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px;margin-bottom:12px}
+  .ip-row{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .ip-row:last-child{border-bottom:0}
+  .ip-row .k{font-weight:700;color:var(--green)}
+  .ip-row p{margin:0}
+  .ip-row .mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+  .dodont{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .dodont article{border-radius:var(--radius);padding:16px 18px}
+  .do{background:#eef4e6;border:1px solid #c3d4ae}
+  .dont{background:#f9e8e2;border:1px solid #e0a08d}
+  .dodont h3{font-size:16px;margin-bottom:8px}
+  .dodont ul{margin:0;padding-left:20px;font-size:14.5px}
+  .dodont li{margin:4px 0}
   footer{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
 
   @media (max-width:900px){
@@ -181,7 +214,8 @@
   }
   @media (max-width:760px){
     .anchors,.trend,.stats{grid-template-columns:1fr 1fr}
-    .kw,.calc{grid-template-columns:1fr}
+    .kw,.calc,.factory-grid,.ip-verdict,.dodont{grid-template-columns:1fr}
+    .ip-row{grid-template-columns:1fr;gap:4px}
     .months{grid-template-columns:repeat(4,1fr)}
     .band-row{grid-template-columns:56px 86px 1fr 64px;gap:8px}
     .band-thumb{width:56px;height:56px}
@@ -209,7 +243,7 @@
 <main class="wrap">
   <div class="topmeta"><span>调研日期：2026-12-23</span><span>类目：23 英寸 Porch Goose 门廊鹅（美站）</span><span>季节背景：圣诞季截图</span></div>
   <h1>Porch Goose 类目调研：卖的不是雕像，是一只会换装的鹅</h1>
-  <p class="subtitle">结论、竞品、价格带、换装日历、三条产品路线和利润测算都在这一页。所有数字都标了来源和日期；没挖到的数据直接写没挖到，不编。</p>
+  <p class="subtitle">结论、竞品、价格带、换装日历、三条产品路线、1688 工厂同款、版权核查和利润测算都在这一页。所有数字都标了来源和日期；没挖到的数据直接写没挖到，不编。</p>
 
   <div class="verdict">
     <div class="verdict-grid">
@@ -349,6 +383,88 @@
     </div>
   </section>
 
+  <section id="factories">
+    <h2>1688 工厂同款：泉州本地就有，而且已经在卖</h2>
+    <p class="sec-note">2026-12-23 22:16–22:22 用你的已登录浏览器只读核查。核心产地是福建泉州，其次浙江东阳 / 义乌 / 金华、广东惠州。注意：1688 列表价常为新人营销价，与详情页阶梯价不一致，下面的价都要询价确认，不能直接当成交价。</p>
+    <div class="controls" id="factoryFilters" role="group" aria-label="工厂分类筛选">
+      <button class="chip" data-ffilter="all" aria-pressed="true">全部</button>
+      <button class="chip" data-ffilter="goose" aria-pressed="false">整鹅 23 英寸</button>
+      <button class="chip" data-ffilter="solar-small" aria-pressed="false">太阳能小款</button>
+      <button class="chip" data-ffilter="outfit" aria-pressed="false">雕像服装</button>
+    </div>
+    <p class="count-note" id="factoryCount"></p>
+    <div class="factory-grid" id="factoryGrid">
+      <article class="factory" data-fcat="goose">
+        <div class="factory-top"><h3>泉州众拓工艺品</h3><div class="fprice">¥83.8 起<small>≥30 件阶梯价</small></div></div>
+        <div class="tags"><span class="tag">超级工厂</span><span class="tag">入驻 12 年</span><span class="tag">回头率 48%</span><span class="tag warn">材质待核实</span></div>
+        <p>23 英寸太阳能款，已售 300+。详情阶梯价：1–4 件 ¥88、5–29 件 ¥85、≥30 件 ¥83.8。</p>
+        <p class="risk">标题写氧化镁、属性写树脂，材质对不上，询价第一句先问这个。</p>
+        <a class="flink" href="https://detail.1688.com/offer/1080240819255.html" target="_blank" rel="noopener">1688 商品页 ↗</a>
+      </article>
+      <article class="factory" data-fcat="goose">
+        <div class="factory-top"><h3>泉州安拓工艺品</h3><div class="fprice">¥98.8<small>25 英寸树脂款</small></div></div>
+        <div class="tags"><span class="tag">源头旗舰</span><span class="tag">入驻 6 年</span><span class="tag">回头率 41%</span></div>
+        <p>25 英寸树脂款已售 200+，比目标尺寸偏大。要问能不能做 58cm（约 23 英寸）。</p>
+        <a class="flink" href="https://detail.1688.com/offer/942675056693.html" target="_blank" rel="noopener">1688 商品页 ↗</a>
+      </article>
+      <article class="factory" data-fcat="goose">
+        <div class="factory-top"><h3>东阳悦和</h3><div class="fprice">¥95<small>包邮</small></div></div>
+        <div class="tags"><span class="tag">PE 塑料</span><span class="tag">可拆装</span></div>
+        <p>PE 拆装款 23 英寸，已售 30+。PE 摔不烂、拆装省包装体积，对 FBA 运费档很关键——询价时问拆装后的包装尺寸。</p>
+        <a class="flink" href="https://detail.1688.com/offer/1097640910589.html" target="_blank" rel="noopener">1688 商品页 ↗</a>
+      </article>
+      <article class="factory" data-fcat="goose">
+        <div class="factory-top"><h3>惠州千优</h3><div class="fprice">¥120</div></div>
+        <div class="tags"><span class="tag">PE 塑料</span><span class="tag">已售 500+</span></div>
+        <p>PE 款 23 英寸，已售 500+，是这批里销量最高的一档，但单价也偏高。</p>
+        <a class="flink" href="https://detail.1688.com/offer/954162535853.html" target="_blank" rel="noopener">1688 商品页 ↗</a>
+      </article>
+      <article class="factory" data-fcat="goose">
+        <div class="factory-top"><h3>义乌捷锦</h3><div class="fprice">¥86.9</div></div>
+        <div class="tags"><span class="tag">60cm 分体</span><span class="tag">已售 20+</span></div>
+        <p>60cm 分体款。分体同样有利于压包装体积，值得一并询价对比。</p>
+      </article>
+      <article class="factory" data-fcat="goose">
+        <div class="factory-top"><h3>泉州百盈 / 泉州顺通</h3><div class="fprice">¥145–188</div></div>
+        <div class="tags"><span class="tag warn">偏高</span></div>
+        <p>百盈树脂款 ¥145、已售 10+；顺通树脂款 ¥188、10 件起批。两家都明显高于 ¥83.8–98.8 的主力区间，先放备选。</p>
+      </article>
+      <article class="factory" data-fcat="solar-small">
+        <div class="factory-top"><h3>太阳能小款（众拓 / 百盈）</h3><div class="fprice">¥45.9–65</div></div>
+        <div class="tags"><span class="tag warn">尺寸未显示</span></div>
+        <p>众拓 ¥45.9、已售 200+；百盈 ¥65、已售 20+。页面没显示尺寸，疑似小尺寸，<strong>不能按 23 英寸比价</strong>，别被低价误导。</p>
+      </article>
+      <article class="factory" data-fcat="outfit">
+        <div class="factory-top"><h3>金华奇胖服饰</h3><div class="fprice">¥6.8 起</div></div>
+        <div class="tags"><span class="tag">雕像专用服装</span><span class="tag">已售 200+</span></div>
+        <p>服装单独卖的最低价一档。询价问含帽 / 配饰清单，以及颈围适配哪个尺寸的鹅。</p>
+        <a class="flink" href="https://detail.1688.com/offer/1059940386775.html" target="_blank" rel="noopener">1688 商品页 ↗</a>
+      </article>
+      <article class="factory" data-fcat="outfit">
+        <div class="factory-top"><h3>义乌铂栖</h3><div class="fprice">¥7.8</div></div>
+        <div class="tags"><span class="tag">明确适配 23 英寸</span><span class="tag">已售 10+</span></div>
+        <p>明确标注适配 23 英寸，¥7.8 一套；另有圣诞款 ¥15.8、已售 30+。</p>
+        <a class="flink" href="https://detail.1688.com/offer/1049869789122.html" target="_blank" rel="noopener">1688 商品页 ↗</a>
+      </article>
+      <article class="factory" data-fcat="outfit">
+        <div class="factory-top"><h3>金华慕七</h3><div class="fprice">¥13.9</div></div>
+        <div class="tags"><span class="tag">雕像专用服装</span><span class="tag">已售 100+</span></div>
+        <p>服装 ¥13.9 一套，已售 100+。和奇胖、铂栖一起询价，对比含配饰的完整清单再比价。</p>
+      </article>
+    </div>
+    <div class="ask">
+      <h3>判断与询价重点</h3>
+      <p style="margin:0 0 8px;font-size:14.5px">整鹅出厂价在 <strong>¥83.8–98.8</strong> 量级，服装 <strong>¥6.8–15.8 / 套</strong>。对照 Amazon 服装单套 $11.59–21.99，服装的利润率明显优于整鹅——和前面「服装是年金」的结论对上了。真正的变量是包装体积和海运，所以询价必须问清重量和箱规，再回利润测算器重算。</p>
+      <ul>
+        <li><strong>众拓：</strong>材质矛盾（氧化镁还是树脂）、总高、重量与箱规、太阳能规格、500–1000 件阶梯价。</li>
+        <li><strong>安拓：</strong>能不能做 58cm，而不是只有 25 英寸。</li>
+        <li><strong>悦和：</strong>拆装后的包装尺寸——这决定 FBA 档。</li>
+        <li><strong>服装厂：</strong>含帽 / 配饰完整清单、颈围适配尺寸。</li>
+        <li><strong>所有整鹅厂：</strong>模具权属书面回复（见下方版权核查）。</li>
+      </ul>
+    </div>
+  </section>
+
   <section id="calculator">
     <h2>利润测算器</h2>
     <p class="sec-note">拖滑杆或点预设。默认参数是<strong>假设，不是已核实费率</strong>；箱规大概率大件档，须用真实箱规核 FBA 档后再下单。</p>
@@ -382,7 +498,60 @@
       <article><h3>场景词</h3><ul><li>front porch decor</li><li>garden statue</li><li>farmhouse porch decor</li><li>housewarming gift</li></ul></article>
       <article><h3>季节词</h3><ul><li>christmas porch goose</li><li>halloween goose outfit</li><li>easter goose</li><li>patriotic goose</li></ul></article>
     </div>
-    <div class="redline"><strong>红线：</strong>Gaggleville 是 Fox Valley Traders / Miles Kimball 的商标，标题不能用；只能写 “fits most 23 inch porch goose statues”，且要先核实边界。鹅造型要查外观专利与版权，工厂须给模具权属书面回复。</div>
+    <div class="redline"><strong>红线：</strong>GAGGLEVILLE 是 Silver Star Brands 的注册商标（Miles Kimball / Fox Valley Traders 旗下品牌），标题不能用。PORCH GOOSE 本身未检索到单独注册、且在对方注册里被 disclaimer，作描述性通用名风险相对低。完整核查见下一节。</div>
+  </section>
+
+  <section id="ip">
+    <h2>版权核查：造型能做，品牌名不能碰</h2>
+    <p class="sec-note">2026-12-23 查 USPTO 商标注册库与 Google Patents，只读核查。结论分三档，先看结论再看注册号。</p>
+    <div class="ip-verdict">
+      <article>
+        <span class="risk-badge rb-low">风险低</span>
+        <h3>经典白鹅造型</h3>
+        <p>鹅造型外观专利基本都已过期，权利方名下未发现鹅雕像外观专利。做通用经典白鹅，专利风险低。</p>
+      </article>
+      <article>
+        <span class="risk-badge rb-high">红线</span>
+        <h3>GAGGLEVILLE 品牌名</h3>
+        <p>3 件 LIVE / REGISTERED 注册在案，权利人 Silver Star Brands, Inc.。标题、品牌栏、图片都不能用。</p>
+      </article>
+      <article>
+        <span class="risk-badge rb-mid">看做法</span>
+        <h3>服装图案与太阳能结构</h3>
+        <p>照搬官方图案组合 / 配色 / 标语，版权风险高；通用节日元素风险低。太阳能底座的具体结构是否落入通用专利权利要求，未核实。</p>
+      </article>
+    </div>
+
+    <div class="ip-table">
+      <div class="ip-row"><div class="k">GAGGLEVILLE 商标</div><p>共 3 件 LIVE / REGISTERED，权利人 <strong>Silver Star Brands, Inc.</strong>：<span class="mono">注册号 6933950</span>（序列号 97097969，Class 020/035，2022-12-27 注册）、<span class="mono">6933951</span>（序列号 97097970，Class 020/035）、<span class="mono">GAGGLEVILLE PORCH GOOSE 注册号 7703710</span>（序列号 98562844，Class 020）。其中 PORCH GOOSE 被 disclaimer，对方不主张专用权。未见 Class 21/25/28 注册，服装以 Class 20 雕像配件覆盖。</p></div>
+      <div class="ip-row"><div class="k">PORCH GOOSE</div><p>未检索到单独注册于 Class 20/21/25/28。作描述性通用名使用，风险相对低。但注意：<span class="mono">PORCH GOOSE OUTFITS</span>（序列号 99839805，Class 024）有一件申请中，申请人是中国九江企业——服装 listing 避免用这个完整短语作品牌名。</p></div>
+      <div class="ip-row"><div class="k">GASSAF</div><p>相关类别未检索到注册（仅燃气工业类有同名）。竞品 GasSaf 的品牌保护在注册库里没查到，但这不等于可以借用对方品牌名。</p></div>
+      <div class="ip-row"><div class="k">鹅造型外观专利</div><p>“porch goose statue / dress up goose”精确短语无结果。鹅造型外观专利：<span class="mono">USD278991S</span>（1985，已过期）、<span class="mono">USD366312S</span> 飞鹅（2010 到期）、<span class="mono">USD464104S1</span> 充气诱饵（过期）、<span class="mono">USD475759S1</span> 剪影诱饵（过期）。唯一有效的 <span class="mono">USD1100070S1</span> 是毛绒鹅（2025 授权，Lang Chen），与硬质门廊鹅不是一回事。Silver Star Brands 名下未发现鹅雕像外观专利。</p></div>
+      <div class="ip-row"><div class="k">太阳能底座</div><p>未检索到专门覆盖「太阳能底座发光鹅」的美国专利。但通用太阳能花园照明专利存在（<span class="mono">US10816151B2</span>、<span class="mono">US7748347B2</span>），我们的具体结构是否落入其权利要求，<strong>未核实</strong>——做 B 路线前要拿结构图逐项比对。</p></div>
+      <div class="ip-row"><div class="k">还没查的</div><p>版权登记库未查；trade dress（整体商业外观）未核实。这两项在下单前补查，页面不假装已查完。</p></div>
+    </div>
+
+    <div class="dodont">
+      <article class="do">
+        <h3>可以这样做</h3>
+        <ul>
+          <li>用自己的品牌名，标题用 porch goose 作描述性通用词。</li>
+          <li>服装用通用节日元素（圣诞帽、南瓜、兔耳）自行设计图案。</li>
+          <li>兼容性描述写 “fits most 23 inch porch goose statues”。</li>
+          <li>要求工厂给模具权属书面回复，确认模具不是照搬某品牌原模。</li>
+        </ul>
+      </article>
+      <article class="dont">
+        <h3>不要这样做</h3>
+        <ul>
+          <li>标题、品牌栏、主图出现 GAGGLEVILLE。</li>
+          <li>服装照搬官方图案组合、配色和标语。</li>
+          <li>服装 listing 用 PORCH GOOSE OUTFITS 作品牌名（有人申请中）。</li>
+          <li>太阳能结构没比对权利要求就量产 B 路线。</li>
+        </ul>
+      </article>
+    </div>
+    <p class="fine">来源：USPTO 商标注册库、Google Patents，2026-12-23 只读核查。本节是注册库检索结果整理，不是法律意见；量产前建议让知识产权代理按最终造型图与服装图案再过一遍。</p>
   </section>
 
   <section id="next">
@@ -393,8 +562,8 @@
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
       <ul class="steps" id="steps">
         <li><label><input type="checkbox"><span>卖家精灵导出前 30 ASIN 的月销 / BSR + 核心词搜索量与 CPC<small>用你的账号导出，补上这次没挖到的站内数据。</small></span></label></li>
-        <li><label><input type="checkbox"><span>工厂询价：树脂鹅 / PE 鹅 / 太阳能版的工厂价、箱规、毛重、模具权属，及服装包 4 套装价<small>拿到真实箱规才能核 FBA 档。</small></span></label></li>
-        <li><label><input type="checkbox"><span>知识产权核查：商标 / 外观专利 / 服装图案版权查注册库<small>含 Gaggleville 商标边界与鹅造型专利。</small></span></label></li>
+        <li><label><input type="checkbox"><span>按 1688 名单询价：众拓问材质与 500–1000 件阶梯，安拓问 58cm，悦和问拆装包装尺寸，服装厂问配饰清单与颈围<small>工厂同款已摸清（整鹅 ¥83.8–98.8、服装 ¥6.8–15.8/套），差的是箱规、毛重和模具权属书面回复。</small></span></label></li>
+        <li><label><input type="checkbox"><span>补查知识产权剩余项：版权登记库、trade dress、太阳能结构对通用专利权利要求的比对<small>商标与外观专利已查完（见版权核查节）；这三项未核实，下单前补齐。</small></span></label></li>
         <li><label><input type="checkbox"><span>用真实箱规重算利润，核 FBA 档<small>对照决策门槛：A 路线到仓成本上限约 $36。</small></span></label></li>
       </ul>
     </div>
@@ -419,6 +588,8 @@
       <li>Wayfair 商品页<br><a href="https://www.wayfair.com/Rosalind-Wheeler--23H-Solar-Lighted-Resin-Porch-Goose-Statue-with-Floral-LED-Base-for-Outdoor-Garden-Decor-X237379804-L619-K~W126268793.html?refid=FBMS49-W126268793" target="_blank" rel="noopener">https://www.wayfair.com/Rosalind-Wheeler--23H-Solar-Lighted-Resin-Porch-Goose-Statue-with-Floral-LED-Base-for-Outdoor-Garden-Decor-X237379804-L619-K~W126268793.html?refid=FBMS49-W126268793</a></li>
       <li>Walmart 8 套服装包在售图<br><a href="https://www.walmart.com/ip/8sets-Fits-23-4-Season-Holiday-Porch-Goose-Outfits-Lawn-Goose-Spring-Summer-Costume-Clothes-Lawn-Garden-Patio-Indoor-Outdoor-Statue-Decor-Goose-Statu/20409770313" target="_blank" rel="noopener">https://www.walmart.com/ip/8sets-Fits-23-4-Season-Holiday-Porch-Goose-Outfits-Lawn-Goose-Spring-Summer-Costume-Clothes-Lawn-Garden-Patio-Indoor-Outdoor-Statue-Decor-Goose-Statu/20409770313</a></li>
       <li>图片来源：截图竞品图为你的截图裁切；Gaggleville 经典款与 Walmart 塑料鹅为 Walmart 产品图；Gigalumi 鹅为 Gigalumi 官网产品图；黄色雨衣为 Miles Kimball 产品图；太阳能提灯鹅为 Wayfair 产品图；8 套服装包为 Walmart 在售图；混凝土鹅为 Etsy 在售图；桌面鹅与圣诞老人服装包为 Amazon 产品图。</li>
+      <li>1688 工厂同款：2026-12-23 22:16–22:22 用你的已登录浏览器只读核查，商品页链接见工厂卡片。列表价常为新人营销价，须询价确认。</li>
+      <li>知识产权：USPTO 商标注册库与 Google Patents，2026-12-23 只读核查。版权登记库未查，trade dress 未核实，太阳能结构权利要求比对未核实。</li>
       <li>Amazon 站内竞品：你的截图（2026-12-23）。站内月销量、BSR、关键词搜索量 / CPC 未挖到。</li>
     </ul>
   </section>
@@ -658,6 +829,28 @@
     calc();
   });
   calc();
+
+  /* ---------- 1688 工厂筛选 ---------- */
+  var factoryCards = document.querySelectorAll("#factoryGrid .factory");
+  var factoryCount = document.getElementById("factoryCount");
+  function renderFactories(cat){
+    var shown = 0;
+    factoryCards.forEach(function(card){
+      var show = cat === "all" || card.getAttribute("data-fcat") === cat;
+      card.style.display = show ? "" : "none";
+      if(show) shown++;
+    });
+    factoryCount.textContent = "当前显示 " + shown + " / " + factoryCards.length + " 家 · 1688 核查 2026-12-23，价格须询价确认";
+  }
+  document.getElementById("factoryFilters").addEventListener("click", function(e){
+    var btn = e.target.closest("[data-ffilter]");
+    if(!btn) return;
+    this.querySelectorAll("[data-ffilter]").forEach(function(ch){
+      ch.setAttribute("aria-pressed", ch === btn ? "true" : "false");
+    });
+    renderFactories(btn.getAttribute("data-ffilter"));
+  });
+  renderFactories("all");
 
   /* ---------- 下一步清单 ---------- */
   var boxes = document.querySelectorAll("#steps input[type=checkbox]");
