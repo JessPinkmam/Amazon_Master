@@ -334,12 +334,51 @@
   .kw-card dl div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px dashed var(--line)}
   .kw-card dt{color:var(--muted)} .kw-card dd{margin:0;font-weight:600;text-align:right}
   @media (max-width:760px){.kw-data{grid-template-columns:1fr}.sb-row{grid-template-columns:118px 1fr 82px;gap:8px;font-size:13px}}
+  .why-band{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:16px 0 4px}
+  .why-band .dim{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .why-band .dim h3{font-size:17px;color:var(--green)}
+  .why-band .dim p{margin:4px 0 0;font-size:13.5px;color:#3d4a42}
+  .why-band .op{align-self:center;font-size:20px;font-weight:700;color:var(--orange)}
+  .why-band .dim.result{background:var(--green);border-color:var(--green)}
+  .why-band .dim.result h3{color:#ffc98a}
+  .why-band .dim.result p{color:#e6eedd}
+  .why-src{background:#fdf0e2;border:1px solid var(--orange);border-radius:var(--radius);padding:13px 16px;font-size:14px;margin-top:14px}
+  .why-src p{margin:0}
+  .tbl-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:12px}
+  table.data{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+  table.data th{background:#eef2e4;color:var(--green);text-align:left;padding:10px 14px;font-size:13.5px;border-bottom:1px solid var(--line)}
+  table.data td{padding:9px 14px;border-bottom:1px solid #eee2c8;vertical-align:top;word-break:break-word}
+  table.data tr:last-child td{border-bottom:0}
+  table.data td:first-child{font-weight:700;color:var(--green)}
+  table.data tbody tr:nth-child(even) td{background:#fdf8ec}
+  .core-line{font-size:16px;font-weight:700;color:var(--green);margin:14px 0 0}
+  .gen-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .gen-grid article{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14.5px}
+  .gen-grid strong{color:var(--orange)}
+  .ask-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+  .ask-grid article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .ask-grid h3{font-size:16px;color:var(--green);margin-bottom:8px}
+  .ask-grid ul{margin:0;padding-left:19px;font-size:14px}
+  .ask-grid li{margin:5px 0}
+  .formula-band{background:var(--green);color:#f7f1df;border-radius:20px;padding:24px 22px;margin-top:26px;text-align:center}
+  .formula-band .f-label{font-size:13px;color:#cfe0cb;margin:0 0 8px}
+  .formula-band .f-main{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(18px,3.4vw,26px);font-weight:700;color:#fff;line-height:1.5;margin:0}
+  .formula-band .f-main .x{color:#ffc98a;padding:0 2px}
+  .formula-band .f-sub{margin:14px auto 0;max-width:760px;font-size:14.5px;color:#e6eedd}
+  .formula-band .f-close{margin:16px auto 0;max-width:820px;font-size:16px;font-weight:700;color:#ffc98a;line-height:1.7}
+  @media (max-width:760px){
+    .ask-grid{grid-template-columns:1fr}
+    .gen-grid{grid-template-columns:1fr}
+    table.data{font-size:13px}
+    table.data th,table.data td{padding:8px 9px}
+    .why-band .op{flex-basis:100%;text-align:center;line-height:1}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <div class="topmeta"><span>调研日期：2026-12-23</span><span>类目：23 英寸 Porch Goose 门廊鹅（美站）</span><span>季节背景：圣诞季截图</span><span>卖家精灵补数：2026-12-23 23:44</span><span>评论分析 + PE 头部款：23:51</span></div>
+  <div class="topmeta"><span>调研日期：2026-12-23</span><span>类目：23 英寸 Porch Goose 门廊鹅（美站）</span><span>季节背景：圣诞季截图</span><span>卖家精灵补数：2026-12-23 23:44</span><span>评论分析 + PE 头部款：23:51</span><span>爆火三维度分析：用户补充</span></div>
   <h1>Porch Goose 类目调研：头部是 PE 裸鹅，机会在 PE 鹅 + 服装</h1>
   <p class="subtitle">本页是类目调研主报告：先看结论，再按目录逐节核证据。所有数字都标了来源和日期；卖家精灵的销量与搜索量是平台估算、不是订单实数，口径逐处标注。</p>
 
@@ -357,16 +396,17 @@
       <li><a href="#competitors"><span class="toc-no">02</span>竞品</a></li>
       <li><a href="#pricebands"><span class="toc-no">03</span>价格带</a></li>
       <li><a href="#trend"><span class="toc-no">04</span>趋势</a></li>
-      <li><a href="#calendar"><span class="toc-no">05</span>服装日历</a></li>
-      <li><a href="#routes"><span class="toc-no">06</span>产品路线</a></li>
-      <li><a href="#factories"><span class="toc-no">07</span>1688 工厂</a></li>
-      <li><a href="#fba"><span class="toc-no">08</span>尺寸与配送费</a></li>
-      <li><a href="#calculator"><span class="toc-no">09</span>利润测算</a></li>
-      <li><a href="#reviews"><span class="toc-no">10</span>差评与用户反馈</a></li>
-      <li><a href="#ip"><span class="toc-no">11</span>版权核查</a></li>
-      <li><a href="#keywords"><span class="toc-no">12</span>关键词</a></li>
-      <li><a href="#next"><span class="toc-no">13</span>下一步</a></li>
-      <li><a href="#sources"><span class="toc-no">14</span>来源</a></li>
+      <li><a href="#why-viral"><span class="toc-no">05</span>为什么爆火</a></li>
+      <li><a href="#calendar"><span class="toc-no">06</span>服装日历</a></li>
+      <li><a href="#routes"><span class="toc-no">07</span>产品路线</a></li>
+      <li><a href="#factories"><span class="toc-no">08</span>1688 工厂</a></li>
+      <li><a href="#fba"><span class="toc-no">09</span>尺寸与配送费</a></li>
+      <li><a href="#calculator"><span class="toc-no">10</span>利润测算</a></li>
+      <li><a href="#reviews"><span class="toc-no">11</span>差评与用户反馈</a></li>
+      <li><a href="#ip"><span class="toc-no">12</span>版权核查</a></li>
+      <li><a href="#keywords"><span class="toc-no">13</span>关键词</a></li>
+      <li><a href="#next"><span class="toc-no">14</span>下一步</a></li>
+      <li><a href="#sources"><span class="toc-no">15</span>来源</a></li>
     </ol>
   </nav>
 
@@ -474,6 +514,168 @@
         <h3>老底子是混凝土，现在是树脂和塑料</h3>
         <p>混凝土是门廊鹅的传统材质，Etsy 上至今仍有在售的混凝土鹅（左图）。你截图里的竞品已经以树脂为主，地板层则是 PE 塑料 / 吹塑。材质换了三代，玩法没变：给鹅换装。所以选材质本质是选价格带和运费档，不是选玩法。</p>
       </div>
+    </div>
+  </section>
+
+  <section id="why-viral">
+    <h2>为什么爆火：产品 × 人群 × 社会</h2>
+    <p class="sec-summary">门廊鹅能爆火，是产品本身、消费人群、社会环境三个因素恰好在同一个时间点发生了共振。</p>
+    <div class="why-band" aria-label="三维度共振示意">
+      <div class="dim"><h3>产品本身</h3><p>高辨识度、拟人化、可换装——静态装饰变成持续参与的产品</p></div>
+      <span class="op" aria-hidden="true">×</span>
+      <div class="dim"><h3>消费人群</h3><p>跨代际购买，理由各不同，鹅是表达生活态度的载体</p></div>
+      <span class="op" aria-hidden="true">×</span>
+      <div class="dim"><h3>社会环境</h3><p>怀旧、情绪消费、短视频与庭院文化同时推一把</p></div>
+      <span class="op" aria-hidden="true">=</span>
+      <div class="dim result"><h3>共振</h3><p>童年记忆 × 成年家庭生活 × 社交媒体文化，被一只鹅连起来</p></div>
+    </div>
+    <div class="why-src" role="note">
+      <p><strong>来源与口径：</strong>本节为用户洞察整理（2026-12-23 补充），不是订单数据结论。人群年龄是根据产品文化、媒体报道和消费者评价推导的选品画像，<strong>尚未经过实际订单数据验证</strong>；社会趋势中，怀旧、社交媒体传播、换装文化和大型零售商跟进有比较明确的公开报道支持，其余社会心理属于进一步的消费洞察推导。</p>
+    </div>
+
+    <div class="sub-block">
+      <h3>一、产品因素——它具备什么样的爆款基因？</h3>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th style="width:20%">爆火因素</th><th style="width:46%">产品特征</th><th style="width:34%">满足的需求</th></tr></thead>
+        <tbody>
+          <tr><td>高辨识度</td><td>白色身体、橙色嘴巴、长脖子</td><td>一眼记住</td></tr>
+          <tr><td>拟人化</td><td>可以穿衣服、戴帽子、起名字</td><td>情感寄托</td></tr>
+          <tr><td>反差感</td><td>一本正经的鹅穿着搞怪服装</td><td>幽默、快乐</td></tr>
+          <tr><td>可玩性</td><td>自由换装、DIY 搭配</td><td>参与感、创造欲</td></tr>
+          <tr><td>可持续消费</td><td>一只鹅搭配几十套衣服</td><td>收藏欲、复购</td></tr>
+          <tr><td>社交属性</td><td>摆放在门口，邻居都能看到</td><td>展示欲、社交认同</td></tr>
+          <tr><td>节日属性</td><td>全年不同节日可以更换造型</td><td>仪式感</td></tr>
+          <tr><td>低维护成本</td><td>不需要喂养、照顾</td><td>陪伴感</td></tr>
+          <tr><td>内容传播性</td><td>换装前后具有明显视觉变化</td><td>拍照、短视频分享</td></tr>
+          <tr><td>礼品属性</td><td>有趣、有记忆点、有文化背景</td><td>送礼需求</td></tr>
+        </tbody>
+      </table></div>
+      <p class="core-line">核心逻辑：让一个静态的庭院装饰品，变成消费者可以持续参与、持续互动的产品。</p>
+    </div>
+
+    <div class="sub-block">
+      <h3>二、人群因素——什么人在购买？为什么购买？</h3>
+      <p class="sec-note">以下人群根据产品文化、媒体报道和消费者评价推导，年龄属于选品画像，尚未经过实际订单数据验证。</p>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th style="width:24%">核心人群</th><th style="width:16%">年龄</th><th style="width:32%">购买动机</th><th style="width:28%">心理需求</th></tr></thead>
+        <tbody>
+          <tr><td>美国家庭女性</td><td>30—55 岁</td><td>装饰庭院、布置家庭</td><td>家庭幸福感</td></tr>
+          <tr><td>千禧一代</td><td>30—45 岁</td><td>小时候奶奶家有一只</td><td>怀旧、童年记忆</td></tr>
+          <tr><td>Z 世代年轻人</td><td>18—29 岁</td><td>TikTok 种草、搞怪换装</td><td>个性表达、跟随潮流</td></tr>
+          <tr><td>退休女性</td><td>55 岁以上</td><td>园艺、手工、季节装饰</td><td>兴趣、陪伴</td></tr>
+          <tr><td>新房屋主</td><td>25—40 岁</td><td>装饰自己的第一套房子</td><td>归属感</td></tr>
+          <tr><td>DIY 手工爱好者</td><td>25—65 岁</td><td>自己制作鹅的衣服</td><td>创造欲、成就感</td></tr>
+          <tr><td>礼品购买者</td><td>全年龄段</td><td>送妈妈、奶奶、朋友</td><td>情感表达</td></tr>
+        </tbody>
+      </table></div>
+      <p class="core-line">同一只鹅，不同年龄的人购买理由完全不同——它具备跨代际传播的能力。</p>
+      <div class="gen-grid">
+        <article><strong>奶奶</strong>买它，因为这是她年轻时喜欢的东西。</article>
+        <article><strong>妈妈</strong>买它，因为这是她小时候的回忆。</article>
+        <article><strong>女儿</strong>买它，因为她觉得这只鹅很好玩。</article>
+        <article><strong>朋友</strong>买它，因为这是一个有趣的礼物。</article>
+      </div>
+      <p style="margin:14px 0 0">而且消费者可以把自己的性格投射到这只鹅身上：喜欢园艺的人给鹅穿园艺服，喜欢运动的人给鹅穿球衣，喜欢过节的人给鹅换节日装。<strong>鹅成为了主人表达自己生活态度的载体。</strong></p>
+    </div>
+
+    <div class="sub-block">
+      <h3>三、社会因素——为什么偏偏是现在火？</h3>
+      <p class="sec-note">这是判断产品能不能爆发非常重要的一环。其中怀旧、社交媒体传播、换装文化和零售商跟进有比较明确的公开报道支持，其他社会心理属于进一步的消费洞察。</p>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th style="width:24%">社会趋势</th><th style="width:38%">背后的社会心理</th><th style="width:38%">对门廊鹅的推动</th></tr></thead>
+        <tbody>
+          <tr><td>怀旧经济</td><td>对过去简单生活的向往</td><td>老产品重新流行</td></tr>
+          <tr><td>情绪消费</td><td>希望通过小东西获得快乐</td><td>搞怪可爱的产品受欢迎</td></tr>
+          <tr><td>TikTok 短视频文化</td><td>喜欢有趣、反差、可分享的内容</td><td>换装视频容易传播</td></tr>
+          <tr><td>奶奶风审美回归</td><td>年轻人重新接受复古家居</td><td>传统装饰获得年轻用户</td></tr>
+          <tr><td>个性化消费</td><td>不希望自己的家和别人一样</td><td>自由搭配、表达个性</td></tr>
+          <tr><td>美国庭院文化</td><td>房屋外观也是个人形象的一部分</td><td>具备天然展示场景</td></tr>
+          <tr><td>节日消费文化</td><td>重视每个节日的家庭布置</td><td>全年产生购买理由</td></tr>
+          <tr><td>社区互动需求</td><td>希望与邻居产生轻松的交流</td><td>门口的鹅成为话题</td></tr>
+          <tr><td>DIY 手工文化</td><td>享受自己动手创造的过程</td><td>自制服装和配件</td></tr>
+          <tr><td>大型零售商跟进</td><td>主流渠道提高产品曝光</td><td>加快大众市场普及</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sub-block">
+      <h3>四、三个维度如何形成爆款</h3>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th style="width:26%">产品</th><th style="width:22%">人群</th><th style="width:24%">社会</th><th style="width:28%">最终结果</th></tr></thead>
+        <tbody>
+          <tr><td>复古白鹅造型</td><td>千禧一代</td><td>怀旧经济</td><td>唤醒童年记忆</td></tr>
+          <tr><td>搞怪可爱的外观</td><td>年轻消费者</td><td>短视频文化</td><td>病毒式传播潜力</td></tr>
+          <tr><td>可以更换服装</td><td>家庭女性</td><td>节日文化</td><td>持续复购</td></tr>
+          <tr><td>可以自己制作衣服</td><td>手工爱好者</td><td>DIY 文化</td><td>用户主动创造内容</td></tr>
+          <tr><td>摆放在家门口</td><td>独栋住宅屋主</td><td>美国社区文化</td><td>线下自然传播</td></tr>
+          <tr><td>可以起名字、打扮</td><td>情感消费人群</td><td>情绪经济</td><td>产生长期情感连接</td></tr>
+          <tr><td>丰富的主题配件</td><td>收藏型消费者</td><td>个性化消费</td><td>扩大产品生命周期</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sub-block">
+      <h3>五、对我们做庭院产品的启发：开发前先问三组问题</h3>
+      <p class="sec-note">以后开发庭院雕塑、树脂摆件、太阳能灯、流水喷泉，都可以从这三个维度去判断。</p>
+      <div class="ask-grid">
+        <article>
+          <h3>产品维度</h3>
+          <ul>
+            <li>有没有一眼就能记住的造型？</li>
+            <li>有没有让消费者会心一笑的地方？</li>
+            <li>能不能赋予它一个性格？</li>
+            <li>消费者买回去之后还能做什么？</li>
+            <li>能不能更换配件？</li>
+            <li>能不能根据季节发生变化？</li>
+            <li>有没有让消费者主动拍照分享的理由？</li>
+            <li>能不能产生二次购买？</li>
+          </ul>
+        </article>
+        <article>
+          <h3>人群维度</h3>
+          <ul>
+            <li>谁会对这个产品产生感情？</li>
+            <li>它能唤起美国人的什么共同记忆？</li>
+            <li>消费者为什么愿意把它摆在自己家门口？</li>
+            <li>它能帮助消费者表达什么样的性格？</li>
+            <li>谁会把这个产品送给谁？</li>
+          </ul>
+        </article>
+        <article>
+          <h3>社会维度</h3>
+          <ul>
+            <li>当前美国正在流行什么生活方式？</li>
+            <li>有没有正在回归的传统文化？</li>
+            <li>有没有对应的社交媒体热点？</li>
+            <li>能不能满足当下的情绪需求？</li>
+            <li>有没有现成的节日和社区文化可以借力？</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3>六、我们可以复制什么？</h3>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th style="width:32%">我们的产品</th><th>可以借鉴的爆款逻辑</th></tr></thead>
+        <tbody>
+          <tr><td>树脂动物雕塑</td><td>拟人化、换装、角色性格</td></tr>
+          <tr><td>花园地精 Gnome</td><td>可更换帽子、季节主题、角色组合</td></tr>
+          <tr><td>太阳能庭院灯</td><td>动物提灯、可更换手持装饰</td></tr>
+          <tr><td>花园青蛙</td><td>搞怪姿势、职业身份、生活场景</td></tr>
+          <tr><td>浣熊雕塑</td><td>偷吃、翻垃圾桶等幽默场景</td></tr>
+          <tr><td>黑熊雕塑</td><td>美式木屋文化、家庭成员组合</td></tr>
+          <tr><td>花园喷泉</td><td>动物故事、互动流水、情绪疗愈</td></tr>
+          <tr><td>门廊欢迎牌</td><td>可更换节日配件、个性化文字</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="formula-band">
+      <p class="f-label">选品公式</p>
+      <p class="f-main">爆款潜力 = 产品的可玩性 <span class="x">×</span> 人群的情感共鸣 <span class="x">×</span> 社会趋势的推动 <span class="x">×</span> 内容的传播能力</p>
+      <p class="f-sub">门廊鹅恰好同时具备：产品层面可爱、搞怪、可玩、可换装、可复购；人群层面怀旧、陪伴、表达、收藏、展示；社会层面复古潮流、情绪消费、短视频传播、美国庭院文化。它最厉害的地方，是把美国人的童年记忆、成年后的家庭生活、当下的社交媒体文化连接到了一起。</p>
+      <p class="f-close">让消费者看到产品时喜欢它，买回去之后愿意打扮它，使用过程中愿意分享它，过一段时间还愿意为它继续花钱。</p>
     </div>
   </section>
 
@@ -956,6 +1158,7 @@
       <li>差评与用户反馈：Target 商品页评论（<a href="https://www.target.com/p/union-products-wild-goose-outdoor-lawn-and-garden-statue-23-tall-figurine-decorative-accent-for-patio-indoor-or-protected-outdoors-use-white/-/A-1005236798" target="_blank" rel="noopener">Union Products 23 英寸塑料鹅</a>）、Walmart 评论、Facebook「Porch Goose Club of America」社群、Instagram，2026-12-23 调研。Amazon 评论原文未直接抓取；卖家精灵 AI 评论分析已完成（2026-12-23 23:51，4 个 ASIN 消耗 40 次，剩余 95 → 55，样本为带文字评论、页面自标样本较少，太阳能款无文字评论无法分析）。</li>
       <li>尺寸与 FBA 配送费：2026 FBA 费率卡整理（fbafees / countfees / sellerstackhub，2026-12 核对），含 3.5% 燃油附加费。包装尺寸为假设值，工厂真实箱规未拿到，最终以 Seller Central 费用预览为准。</li>
       <li>Amazon 站内竞品：你的截图（2026-12-23）+ 卖家精灵美国站只读查询（2026-12-23 23:44，你的账号）。销量为父体估算、子体无估算，销售额行 = 父体销量 × 子体价格、变体行重复放大；关键词月搜与 PPC 均为平台估算。西柚洞察公开页未查，无西柚订单档位数据。Hofriyo PE 款 B0H1S57YT6 为你提供的链接与图片（2026-12-23 23:51），卖家精灵补查：父体销量估算 8,504 件、子体档位 9K+ / $528K+（口径不一致、原样呈现），包装与 FBA 费为平台数据 / 估算。</li>
+      <li>「为什么爆火：产品 × 人群 × 社会」一节：用户洞察整理（2026-12-23 补充）。人群年龄为选品画像、未经订单数据验证；社会心理部分为消费洞察推导，其中怀旧、社交媒体传播、换装文化与大型零售商跟进有公开报道支持。</li>
     </ul>
   </section>
 
