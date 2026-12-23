@@ -18,7 +18,7 @@
 | 花园摆件 | 市场与选品 |
 | 通用选品 | 选品方法、新手带教、品牌与知识产权 |
 
-现有 25 篇报告，分为 5 个领域。完整元数据见 [reports.json](reports.json)。
+现有 27 篇报告，分为 5 个领域。完整元数据见 [reports.json](reports.json)。
 
 ## 目录结构
 
@@ -53,7 +53,7 @@
 | 喷泉 | 12 |
 | Light | 5 |
 | 耳环 | 3 |
-| 花园摆件 | 1 |
+| 花园摆件 | 3 |
 | 通用选品 | 4 |
 
 ## 各领域报告
@@ -141,13 +141,15 @@
 | --- | --- | --- | --- |
 | [耳环投放透视：流量从哪里来，到哪里成交](https://jesspinkmam.github.io/Amazon_Master/%E8%80%B3%E7%8E%AF/%E5%B9%BF%E5%91%8A%E4%B8%8E%E6%B5%81%E9%87%8F/amazon-earrings-ads-overview.html) | 流量渠道、转化路径、预算分配与投放节奏。 | `耳环` `广告投放` `流量渠道` | [源码](耳环/广告与流量/amazon-earrings-ads-overview.html) |
 
-### 花园摆件（1 篇）
+### 花园摆件（3 篇）
 
 #### 市场与选品
 
 | 报告 | 内容 | 标签 | 文件 |
 | --- | --- | --- | --- |
 | [Porch Goose 门廊鹅类目调研 · 2026-12-23](花园摆件/市场与选品/porch-goose-market-research-20261223.html) | 23 英寸门廊鹅竞品图片卡、价格带、全年换装日历、三条产品路线与利润测算；Amazon 站内销量未挖到已标注。 | `花园摆件` `porch goose` `竞品分析` | [源码](花园摆件/市场与选品/porch-goose-market-research-20261223.html) |
+| [鹅类产品库](花园摆件/市场与选品/goose-product-library-20261223.html) | 17 张产品卡按主推套装/整鹅/太阳能/服装/桌面小鹅/竞品锚点分类，带工厂链接、成本、FBA 费与状态。 | `Porch Goose` `产品库` `服装` | [源码](花园摆件/市场与选品/goose-product-library-20261223.html) |
+| [鹅类矩阵视图](花园摆件/市场与选品/goose-matrix-view-20261223.html) | 风格三档x价格三带x竞争强度三维矩阵，材质尺寸筛选，定位格与空格机会。 | `Porch Goose` `矩阵` `竞争` | [源码](花园摆件/市场与选品/goose-matrix-view-20261223.html) |
 
 ### 通用选品（4 篇）
 
